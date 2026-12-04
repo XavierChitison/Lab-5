@@ -13,6 +13,9 @@ assignment directions, dataset, and visual examples.
 """
 
 import csv
+from datetime import date
+from itertools import islice
+from math import isfinite
 from pathlib import Path
 
 import plotly.express as ex
@@ -32,3 +35,29 @@ with csv_path.open(encoding="utf-8-sig", newline="") as fire_file:
     latitude_index = header.index("latitude")
     brightness_index = header.index("brightness")
     date_index = header.index("acq_date")
+
+    longitudes = []
+    latitudes = []
+    brightness_values = []
+    dates = []
+
+    # Count every data row toward the limit, even when a row is skipped.
+    for row in islice(reader, 1000):
+        try:
+            longitude = float(row[longitude_index])
+            latitude = float(row[latitude_index])
+            brightness = float(row[brightness_index])
+            acquisition_date = row[date_index].strip()
+            date.fromisoformat(acquisition_date)
+
+            if not (-180 <= longitude <= 180 and -90 <= latitude <= 90):
+                raise ValueError("Coordinates are outside the world map.")
+            if not isfinite(brightness):
+                raise ValueError("Brightness must be a finite number.")
+        except (ValueError, IndexError):
+            continue
+        else:
+            longitudes.append(longitude)
+            latitudes.append(latitude)
+            brightness_values.append(brightness)
+            dates.append(acquisition_date)
