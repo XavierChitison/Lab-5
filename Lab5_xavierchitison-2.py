@@ -91,6 +91,8 @@ figure.update_layout(
 )
 figure.update_geos(
     projection_type="equirectangular",
+    projection_rotation_lon=0,
+    center=dict(lon=0, lat=0),
     showland=True,
     landcolor="#e5ecf6",
     showcoastlines=True,
@@ -100,5 +102,9 @@ figure.update_geos(
     bgcolor="white",
 )
 
-# Save the interactive map next to the program.
-figure.write_html(lab_folder / "global_fires.html", config={"scrollZoom": True})
+# Save the map next to the program. Plotly loads the world outlines online.
+figure.write_html(
+    lab_folder / "global_fires.html",
+    config={"scrollZoom": True},
+    div_id="global-fires-map",
+)
