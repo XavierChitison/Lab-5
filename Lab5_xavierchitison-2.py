@@ -64,7 +64,25 @@ with csv_path.open(encoding="utf-8-sig", newline="") as fire_file:
 
 
 # Plot the fire locations on a light world map.
-fire_markers = Scattergeo(lon=longitudes, lat=latitudes, mode="markers")
+# Match the example's red, purple, and blue brightness scale.
+brightness_scale = ex.colors.make_colorscale(["#ff0000", "#800080", "#0000ff"])
+fire_markers = Scattergeo(
+    lon=longitudes,
+    lat=latitudes,
+    mode="markers",
+    text=dates,
+    hovertemplate="Latitude: %{lat:.3f}<br>Longitude: %{lon:.3f}"
+    "<br>Acquired: %{text}<extra></extra>",
+    marker=dict(
+        size=10,
+        opacity=0.85,
+        line=dict(color="white", width=0.7),
+        color=brightness_values,
+        colorscale=brightness_scale,
+        showscale=True,
+        colorbar=dict(title="Brightness"),
+    ),
+)
 figure = Figure(data=fire_markers)
 figure.update_layout(
     title="Global Fires",
