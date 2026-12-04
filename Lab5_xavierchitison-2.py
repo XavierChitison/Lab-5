@@ -61,3 +61,26 @@ with csv_path.open(encoding="utf-8-sig", newline="") as fire_file:
             latitudes.append(latitude)
             brightness_values.append(brightness)
             dates.append(acquisition_date)
+
+
+# Plot the fire locations on a light world map.
+fire_markers = Scattergeo(lon=longitudes, lat=latitudes, mode="markers")
+figure = Figure(data=fire_markers)
+figure.update_layout(
+    title="Global Fires",
+    paper_bgcolor="white",
+    dragmode="pan",
+)
+figure.update_geos(
+    projection_type="equirectangular",
+    showland=True,
+    landcolor="#e5ecf6",
+    showcoastlines=True,
+    coastlinecolor="#777777",
+    showlakes=True,
+    lakecolor="white",
+    bgcolor="white",
+)
+
+# Save the interactive map next to the program.
+figure.write_html(lab_folder / "global_fires.html", config={"scrollZoom": True})
